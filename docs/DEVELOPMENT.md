@@ -299,3 +299,19 @@ The authoritative validation stack is:
 `egolint` may replace or supplement part of this stack after a stable public
 release and explicit repository migration. Do not add speculative `egolint`
 configuration before that migration is designed and validated.
+
+## Locked dependency audit
+
+Install the pinned Poetry export plugin alongside Poetry, then run the local audit:
+
+```sh
+poetry self add poetry-plugin-export==1.9.0
+poetry install --with lint,test,security --no-interaction --no-root
+poetry run python tools/audit_locked_dependencies.py
+```
+
+CI checks the hashes in the Poetry export and queries the vulnerability advisory
+service. A service error or an actionable advisory fails the check. A reviewed
+exception goes in `.github/dependency-audit-exceptions.json` with `advisory`,
+`reason`, and an ISO date in `expires`. Remove the entry when the fix lands.
+Expired or duplicate entries fail before the audit runs.
