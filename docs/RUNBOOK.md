@@ -348,3 +348,10 @@ profile release, review:
 
 Use `docs/FINAL-OWNER-HANDOFF-CHECKLIST.md` together with
 `docs/audits/FINAL-PROFILE-READINESS-REPORT.md` for the broader release gate.
+
+## Locked dependency advisories
+
+Use `poetry run python tools/audit_locked_dependencies.py` to reproduce the
+CI audit locally. See the [dependency audit setup](DEVELOPMENT.md#locked-dependency-audit)
+for the pinned export plugin and exception requirements. Prefer a targeted lockfile
+update with test results in a PR.

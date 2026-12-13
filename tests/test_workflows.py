@@ -50,7 +50,7 @@ def test_only_expected_production_workflows_exist() -> None:
     assert workflow_files == EXPECTED_WORKFLOWS
 
 
-def test_dependabot_updates_pinned_actions() -> None:
+def test_dependabot_updates_pinned_actions_and_python_lock() -> None:
     config = _load_yaml(REPO_ROOT / ".github" / "dependabot.yml")
     assert config["version"] == 2
     assert config["updates"] == [
@@ -59,7 +59,13 @@ def test_dependabot_updates_pinned_actions() -> None:
             "directory": "/",
             "schedule": {"interval": "weekly"},
             "target-branch": "master",
-        }
+        },
+        {
+            "package-ecosystem": "pip",
+            "directory": "/",
+            "schedule": {"interval": "weekly"},
+            "target-branch": "master",
+        },
     ]
 
 
